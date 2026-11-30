@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Photo Link Checker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ivory:#f6f1ea; --cream:#ede5d8; --ink:#1c1916; --muted:#7d746a; --gold:#b8976a; --ok:#3d7a4f; --bad:#b0483a; --line:rgba(28,25,22,.14); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font: 300 15px/1.6 Jost, system-ui, sans-serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: 48px 16px 80px; }
+    h1 { font: 400 clamp(34px,5vw,52px)/1.1 "Cormorant Garamond", serif; margin: 0 0 6px; }
+    h1 em { color: var(--gold); }
+    h2 { font: 400 28px/1.2 "Cormorant Garamond", serif; margin: 0 0 6px; }
+    .sub { color: var(--muted); margin: 0 0 36px; }
+    section { background: #fff; border: 1px solid var(--line); padding: 26px; margin-bottom: 24px; }
+    section > p { color: var(--muted); margin: 0 0 16px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input[type=url], input[type=text] { flex: 1 1 320px; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); font: inherit; background: var(--ivory); }
+    button { padding: 12px 22px; border: 0; background: var(--ink); color: var(--ivory); font: 400 12px/1 Jost; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
+    button:hover { background: var(--gold); }
+    button:disabled { opacity: .5; cursor: wait; }
+    .msg { margin-top: 14px; font-size: 14px; }
+    .msg.ok { color: var(--ok); } .msg.bad { color: var(--bad); }
+    .summary { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+    .pill { padding: 6px 14px; background: var(--cream); font-size: 13px; }
+    .pill b { font-weight: 500; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { font-weight: 400; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    td.thumb { width: 92px; }
+    td.thumb img { width: 80px; height: 56px; object-fit: cover; background: var(--cream); display: block; }
+    .status { font-weight: 500; white-space: nowrap; }
+    .status.ok { color: var(--ok); } .status.bad { color: var(--bad); } .status.wait { color: var(--muted); }
+    .tip { color: var(--muted); font-size: 13px; }
+    .convert-out { margin-top: 16px; display: none; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .convert-out.show { display: flex; }
+    .convert-out img { max-width: 220px; max-height: 160px; background: var(--cream); }
+    .convert-out code { word-break: break-all; font-size: 13px; background: var(--cream); padding: 6px 8px; display: block; }
+    ol { padding-left: 20px; margin: 0; } li { margin: 4px 0; }
+    a { color: var(--gold); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Photo Link <em>Checker</em></h1>
+  <p class="sub">For the site owner. Check your Google Sheet before visitors see it. Nothing here is changed or saved.</p>
+
+  <section>
+    <h2>1 · Check the whole Sheet</h2>
+    <p>Paste the Sheet link. A “Publish to web” CSV link works, and so does a normal link to a sheet shared as “Anyone with the link”.</p>
+    <div class="row">
+      <input type="url" id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/…" />
+      <button id="checkSheet">Check sheet</button>
+    </div>
+    <div class="msg" id="sheetMsg"></div>
+    <div class="summary" id="summary"></div>
+    <div class="table-wrap"><table id="results" hidden>
+      <thead><tr><th></th><th>#</th><th>Section</th><th>Category</th><th>Title</th><th>Link type</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>2 · Test a single photo link</h2>
+    <p>Paste a Google Drive link or a Google Photos image address to see if it will display.</p>
+    <div class="row">
+      <input type="url" id="oneUrl" placeholder="https://drive.google.com/file/d/…/view" />
+      <button id="checkOne">Test link</button>
+    </div>
+    <div class="msg" id="oneMsg"></div>
+    <div class="convert-out" id="oneOut"><img id="oneImg" alt="Preview" /><div><small>Direct link the site will use:</small><code id="oneCode"></code></div></div>
+  </section>
+
+  <section>
+    <h2>3 · Test the enquiry form</h2>
+    <p>Sends one row marked “TEST” to your enquiries Sheet. Check the Sheet and your inbox afterwards.</p>
+    <div class="row">
+      <input type="url" id="formUrl" placeholder="https://script.google.com/macros/s/…/exec" />
+      <button id="testForm">Send test</button>
+    </div>
+    <div class="msg" id="formMsg"></div>
+  </section>
+
+  <section>
+    <h2>How to get each kind of link</h2>
+    <ol>
+      <li><b>Google Drive (best):</b> upload the photo → right-click → Share → General access: “Anyone with the link” → Copy link.</li>
+      <li><b>Google Photos:</b> open the shared album → open the photo → right-click the photo → “Copy image address”. An album link (photos.app.goo.gl/…) will <i>not</i> work.</li>
+      <li><b>Films:</b> paste the normal YouTube link (Unlisted videos are fine).</li>
+    </ol>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/sheet.js"></script>
+<script>
+(() => {
+  const { toDirectUrl, classify, fetchRows, youtubeId } = window.SheetHelpers;
+  const CFG = window.SITE_CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const SECTIONS = ["hero", "story", "film", "gallery"];
+
+  $("#sheetUrl").value = CFG.SHEET_CSV_URL || "";
+  $("#formUrl").value = CFG.FORM_ENDPOINT || "";
+
+  const setMsg = (el, text, ok) => { el.textContent = text; el.className = "msg " + (ok === undefined ? "" : ok ? "ok" : "bad"); };
+
+  // Resolve to true/false once an image loads or fails (12s timeout)
+  const testImage = src => new Promise(res => {
+    const img = new Image(); const t = setTimeout(() => res(false), 12000);
+    img.onload = () => { clearTimeout(t); res(img.naturalWidth > 0); };
+    img.onerror = () => { clearTimeout(t); res(false); };
+    img.src = src;
+  });
+
+  $("#checkSheet").onclick = async () => {
+    const url = $("#sheetUrl").value.trim();
+    const btn = $("#checkSheet"), tbody = $("#results tbody");
+    if (!url) return setMsg($("#sheetMsg"), "Paste the Sheet link first.", false);
+    btn.disabled = true; setMsg($("#sheetMsg"), "Loading sheet…");
+    tbody.innerHTML = ""; $("#summary").innerHTML = ""; $("#results").hidden = true;
+    let rows;
+    try { rows = await fetchRows(url); }
+    catch (e) { btn.disabled = false; return setMsg($("#sheetMsg"), "Couldn't read the sheet: " + e.message, false); }
+    btn.disabled = false;
+    if (!rows.length) return setMsg($("#sheetMsg"), "The sheet is empty (only a header row?).", false);
+    const missing = ["section", "url"].filter(k => !(k in rows[0]));
+    if (missing.length) return setMsg($("#sheetMsg"), `Header row is missing: ${missing.join(", ")}. Expected: section, category, url, title, caption.`, false);
+
+    setMsg($("#sheetMsg"), `Read ${rows.length} rows. Checking each photo…`);
+    $("#results").hidden = false;
+    let good = 0, bad = 0;
+    const counts = {};
+
+    await Promise.all(rows.map(async (r, i) => {
+      const section = (r.section || "gallery").toLowerCase();
+      const info = classify(r.url);
+      const tr = document.createElement("tr");
+      const isFilm = section === "film";
+      const preview = info.ok ? (youtubeId(r.url) ? `https://i.ytimg.com/vi/${youtubeId(r.url)}/mqdefault.jpg` : toDirectUrl(r.url, 400)) : "";
+      tr.innerHTML = `<td class="thumb">${preview ? `<img src="${esc(preview)}" alt="">` : ""}</td>
+        <td>${i + 2}</td><td>${esc(section)}</td><td>${esc(r.category)}</td><td>${esc(r.title)}</td>
+        <td>${esc(info.kind)}</td><td><span class="status wait">Checking…</span><div class="tip"></div></td>`;
+      tbody.appendChild(tr);
+      const status = tr.querySelector(".status"), tip = tr.querySelector(".tip");
+
+      let problem = "";
+      if (!SECTIONS.includes(section)) problem = `Unknown section “${section}”. Use: ${SECTIONS.join(", ")}.`;
+      else if (!info.ok) problem = info.tip;
+      else if (isFilm && !youtubeId(r.url)) problem = "Film rows need a YouTube link.";
+      else if (!isFilm && youtubeId(r.url)) problem = "YouTube links belong in a “film” row.";
+      else if (!(await testImage(preview))) problem = /drive\.google/.test(r.url)
+          ? "Photo didn't load. Set sharing to “Anyone with the link”."
+          : "Photo didn't load. The link may be private or expired.";
+
+      if (problem) { bad++; status.textContent = "✗ Fix"; status.className = "status bad"; tip.textContent = problem; }
+      else { good++; counts[section] = (counts[section] || 0) + 1; status.textContent = "✓ OK"; status.className = "status ok"; }
+    }));
+
+    $("#summary").innerHTML = SECTIONS.map(s => `<span class="pill">${s}: <b>${counts[s] || 0}</b></span>`).join("");
+    const empty = SECTIONS.filter(s => !counts[s]);
+    setMsg($("#sheetMsg"),
+      bad ? `${good} OK, ${bad} need fixing. Rows with problems are skipped on the website.`
+          : `All ${good} rows look good.` + (empty.length ? ` (No rows for: ${empty.join(", ")}. The demo photos will show there.)` : ""),
+      !bad);
+  };
+
+  $("#checkOne").onclick = async () => {
+    const url = $("#oneUrl").value.trim(), info = classify(url);
+    $("#oneOut").classList.remove("show");
+    if (!info.ok) return setMsg($("#oneMsg"), `${info.kind}: ${info.tip}`, false);
+    if (youtubeId(url)) return setMsg($("#oneMsg"), "That's a YouTube link. Put it in a “film” row.", true);
+    const direct = toDirectUrl(url, 1600);
+    setMsg($("#oneMsg"), "Loading…");
+    const ok = await testImage(direct);
+    if (ok) { $("#oneImg").src = direct; $("#oneCode").textContent = direct; $("#oneOut").classList.add("show"); setMsg($("#oneMsg"), `✓ ${info.kind}: this photo will display.`, true); }
+    else setMsg($("#oneMsg"), `✗ ${info.kind}: the photo didn't load. ${info.tip || "Check the sharing settings."}`, false);
+  };
+
+  $("#testForm").onclick = async () => {
+    const url = $("#formUrl").value.trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url))
+      return setMsg($("#formMsg"), "This should be a web-app address ending in /exec (Apps Script → Deploy → Web app).", false);
+    const body = new URLSearchParams({ name: "TEST — please delete", email: "test@example.com", phone: "0000000000", eventType: "Test",
+      date: new Date().toISOString().slice(0, 10), venue: "Test", message: "Sent from the link checker page", submittedAt: new Date().toISOString(), page: location.href });
+    $("#testForm").disabled = true;
+    try {
+      await fetch(url, { method: "POST", mode: "no-cors", body });
+      setMsg($("#formMsg"), "Sent. Within a few seconds you should see a TEST row in the Sheet and an email in your inbox. If you don't, re-check that “Who has access” is set to “Anyone”.", true);
+    } catch (e) { setMsg($("#formMsg"), "Couldn't reach that address: " + e.message, false); }
+    $("#testForm").disabled = false;
+  };
+})();
+</script>
+</body>
+</html>

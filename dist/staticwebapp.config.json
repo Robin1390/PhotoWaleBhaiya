@@ -1,0 +1,20 @@
+{
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "routes": [
+    { "route": "/assets/*", "headers": { "cache-control": "public, max-age=2592000" } },
+    { "route": "/css/*",    "headers": { "cache-control": "public, max-age=3600" } },
+    { "route": "/js/*",     "headers": { "cache-control": "public, max-age=3600" } },
+    { "route": "/admin.html", "headers": { "X-Robots-Tag": "noindex, nofollow", "cache-control": "no-store" } }
+  ],
+  "responseOverrides": {
+    "404": { "rewrite": "/index.html" }
+  },
+  "mimeTypes": {
+    ".csv": "text/csv"
+  }
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoWale Bhaiya — Bespoke Wedding Stories</title>
+  <link rel="icon" type="image/png" href="assets/brand/monogram.png" />
+  <meta name="description" content="Fine art wedding and portrait photography. Timeless, cinematic, honest." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__brand">
+      <span class="mono preloader__mono" role="img" aria-label="PhotoWale Bhaiya monogram"></span>
+      <span class="preloader__name">PhotoWale Bhaiya</span>
+      <span class="preloader__line"></span>
+      <span class="preloader__sub">Bespoke Wedding Stories</span>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span>View</span></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="PhotoWale Bhaiya, home"><span class="mono"></span><span class="nav__tag"><b class="nav__name">PhotoWale Bhaiya</b>Bespoke Wedding Stories</span></a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#stories">Stories</a>
+      <a href="#films">Films</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#experience">Experience</a>
+      <a href="#kind-words">Kind Words</a>
+      <a href="#enquire" class="nav__cta">Enquire</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__slides" id="heroSlides"></div>
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal-hero">Weddings · Portraits · Destinations</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Bespoke</span></span>
+          <span class="line"><span><em>Wedding</em></span></span>
+          <span class="line"><span>Stories</span></span>
+        </h1>
+        <p class="hero__sub reveal-hero">Timeless, cinematic, quietly honest — for couples who want to feel it again.</p>
+        <div class="hero__actions reveal-hero">
+          <a href="#enquire" class="btn btn--light">Check your date</a>
+          <a href="#portfolio" class="btn btn--ghost">View portfolio</a>
+        </div>
+      </div>
+      <div class="hero__meta">
+        <span id="heroCounter">01 / 05</span>
+        <span class="hero__progress"><i id="heroProgress"></i></span>
+      </div>
+      <a href="#intro" class="hero__scroll" aria-label="Scroll down"><span></span>Scroll</a>
+    </section>
+
+    <!-- 2. INTRO / PHILOSOPHY -->
+    <section class="intro section" id="intro">
+      <div class="intro__grid">
+        <div class="intro__media reveal">
+          <div class="parallax" data-speed="0.12">
+            <img src="https://picsum.photos/seed/lumiere-portrait/900/1200" alt="Photographer at work" loading="lazy" />
+          </div>
+          <span class="intro__badge">Since 2014</span>
+        </div>
+        <div class="intro__text">
+          <p class="eyebrow reveal">Love, from the soul</p>
+          <h2 class="display reveal">We don't direct your day.<br /><em>We remember it.</em></h2>
+          <p class="lead reveal">
+            Our work is <strong>organic</strong>, <strong>nostalgic</strong> and <strong>unposed</strong> — the stolen glance
+            during the pheras, your father's hand on your shoulder, the light at golden hour that only lasts four minutes.
+          </p>
+          <p class="reveal">
+            Ten years, 300+ weddings across India and abroad. We take on a limited number of celebrations each season,
+            so every story gets our full attention — from the first call to the final heirloom album.
+          </p>
+          <div class="stats reveal">
+            <div><b data-count="320">0</b><span>Weddings</span></div>
+            <div><b data-count="14">0</b><span>Countries</span></div>
+            <div><b data-count="28">0</b><span>Couples / season</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Udaipur</span><i>✦</i><span>Jaipur</span><i>✦</i><span>Goa</span><i>✦</i><span>Lake Como</span><i>✦</i>
+        <span>Bali</span><i>✦</i><span>Mussoorie</span><i>✦</i><span>Dubai</span><i>✦</i><span>Amritsar</span><i>✦</i>
+        <span>Udaipur</span><i>✦</i><span>Jaipur</span><i>✦</i><span>Goa</span><i>✦</i><span>Lake Como</span><i>✦</i>
+        <span>Bali</span><i>✦</i><span>Mussoorie</span><i>✦</i><span>Dubai</span><i>✦</i><span>Amritsar</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- 3. FEATURED STORIES (horizontal film strip) -->
+    <section class="stories section section--dark" id="stories">
+      <div class="section__head">
+        <p class="eyebrow reveal">Featured stories</p>
+        <h2 class="display reveal">Every couple,<br /><em>a different film.</em></h2>
+        <p class="hint reveal">Drag or scroll sideways →</p>
+      </div>
+      <div class="strip" id="storyStrip"></div>
+    </section>
+
+    <!-- 3b. FILMS (idea from 2nd reference: films presented separately, story-led) -->
+    <section class="films section section--dark" id="films">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="eyebrow reveal">Films</p>
+          <h2 class="display reveal">Not highlights.<br /><em>Short films.</em></h2>
+        </div>
+        <p class="films__lede reveal">Each wedding film is cut like cinema: a score, a story arc and the voices of the people who love you.</p>
+      </div>
+      <div class="films__grid" id="filmGrid"></div>
+    </section>
+
+    <!-- Press / awards strip -->
+    <section class="press" aria-label="Featured in">
+      <p class="eyebrow reveal">As featured in</p>
+      <div class="press__logos reveal">
+        <span>Vogue</span><span>Harper's Bazaar</span><span>WedMeGood</span><span>Brides Today</span><span>Elle</span>
+      </div>
+      <p class="press__award reveal">✦ Wedding Photographer of the Year — placeholder award ✦</p>
+    </section>
+
+    <!-- 4. PORTFOLIO (from Google Photos / Drive / Sheet) -->
+    <section class="portfolio section" id="portfolio">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="eyebrow reveal">Portfolio</p>
+          <h2 class="display reveal">Frames we <em>keep</em> going back to.</h2>
+        </div>
+        <div class="filters reveal" id="filters" role="tablist"></div>
+      </div>
+      <div class="masonry" id="gallery"></div>
+      <p class="gallery__note" id="galleryNote"></p>
+    </section>
+
+    <!-- 5. EXPERIENCE -->
+    <section class="experience section section--cream" id="experience">
+      <div class="section__head">
+        <p class="eyebrow reveal">The experience</p>
+        <h2 class="display reveal">From hello to <em>heirloom.</em></h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__no">01</span>
+          <h3>Enquire</h3>
+          <p>Tell us about your celebration. We reply within 24 hours with availability and a tailored proposal.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__no">02</span>
+          <h3>Meet &amp; plan</h3>
+          <p>A coffee or video call. We learn your story, families, rituals and the moments that matter most.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__no">03</span>
+          <h3>The day</h3>
+          <p>An unobtrusive team, a shot-list built around you, and gentle guidance only when you want it.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__no">04</span>
+          <h3>Heirloom</h3>
+          <p>A sneak peek in 72 hours, a private online gallery, and a hand-bound linen album for generations.</p>
+        </li>
+      </ol>
+
+      <div class="collections">
+        <article class="card reveal">
+          <p class="card__tag">Intimate</p>
+          <h3>The Vows</h3>
+          <p class="card__price">from ₹1.5L</p>
+          <ul><li>1 day · 1 photographer</li><li>400+ edited images</li><li>Private online gallery</li></ul>
+        </article>
+        <article class="card card--feature reveal">
+          <p class="card__tag">Most loved</p>
+          <h3>The Celebration</h3>
+          <p class="card__price">from ₹3.5L</p>
+          <ul><li>3 days · photo + film</li><li>Pre-wedding shoot</li><li>Linen heirloom album</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="card__tag">Destination</p>
+          <h3>The Journey</h3>
+          <p class="card__price">on request</p>
+          <ul><li>Anywhere in the world</li><li>Full team + drone</li><li>Same-day edit film</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quote callout -->
+    <section class="callout" id="callout">
+      <div class="callout__bg parallax" data-speed="0.2">
+        <img src="https://picsum.photos/seed/lumiere-callout/2000/1300" alt="" loading="lazy" />
+      </div>
+      <div class="callout__inner">
+        <p class="eyebrow eyebrow--light reveal">Our promise</p>
+        <blockquote class="reveal">You live the moments.<br /><em>We'll keep them for you.</em></blockquote>
+        <a href="#enquire" class="btn btn--light reveal">Begin your story</a>
+      </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS -->
+    <section class="testimonials section" id="kind-words">
+      <p class="eyebrow reveal">Kind words</p>
+      <div class="quotes" id="quotes">
+        <figure class="quote is-active">
+          <blockquote>“We cried looking at our album. They captured my nani's laugh in a way no one ever has.”</blockquote>
+          <figcaption>Ananya &amp; Kabir · Udaipur</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“Invisible all day, and yet every single moment is there. Worth every rupee.”</blockquote>
+          <figcaption>Meher &amp; Arjun · Goa</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“They felt like friends by the sangeet. The photos feel like a film of our lives.”</blockquote>
+          <figcaption>Riya &amp; Daniel · Lake Como</figcaption>
+        </figure>
+      </div>
+      <div class="quotes__dots" id="quoteDots"></div>
+    </section>
+
+    <!-- 7. ENQUIRY FORM -->
+    <section class="enquire section section--dark" id="enquire">
+      <div class="enquire__grid">
+        <div class="enquire__intro">
+          <p class="eyebrow reveal">Enquire</p>
+          <h2 class="display reveal">Tell us about <em>your day.</em></h2>
+          <p class="reveal">We take a limited number of weddings each season. Share a few details and we'll get back within 24 hours.</p>
+          <ul class="contact-list reveal">
+            <li><span>Email</span><a href="mailto:photowale.bhaiyaaaaa@gmail.com">photowale.bhaiyaaaaa@gmail.com</a></li>
+            <li><span>WhatsApp</span><a href="#" class="js-whatsapp">+91 00000 00000</a></li>
+            <li><span>Studio</span>New Delhi · Available worldwide</li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="enquiryForm" novalidate>
+          <div class="form__progress"><i id="formProgress"></i></div>
+          <p class="form__step-label" id="stepLabel">Step 1 of 3 · About you</p>
+
+          <fieldset class="form__step is-active" data-step="1">
+            <div class="field"><input id="f-name" name="name" required placeholder=" " autocomplete="name" /><label for="f-name">Your names *</label></div>
+            <div class="field"><input id="f-email" name="email" type="email" required placeholder=" " autocomplete="email" /><label for="f-email">Email *</label></div>
+            <div class="field"><input id="f-phone" name="phone" type="tel" required placeholder=" " autocomplete="tel" /><label for="f-phone">Phone / WhatsApp *</label></div>
+          </fieldset>
+
+          <fieldset class="form__step" data-step="2">
+            <p class="field__title">What are we celebrating?</p>
+            <div class="chips">
+              <label><input type="radio" name="eventType" value="Wedding" checked /><span>Wedding</span></label>
+              <label><input type="radio" name="eventType" value="Pre-wedding" /><span>Pre-wedding</span></label>
+              <label><input type="radio" name="eventType" value="Engagement" /><span>Engagement</span></label>
+              <label><input type="radio" name="eventType" value="Portrait" /><span>Portrait</span></label>
+              <label><input type="radio" name="eventType" value="Other" /><span>Other</span></label>
+            </div>
+            <div class="field-row">
+              <div class="field"><input id="f-date" name="date" type="date" required placeholder=" " /><label for="f-date" class="label--fixed">Event date *</label></div>
+              <div class="field"><input id="f-city" name="venue" required placeholder=" " /><label for="f-city">City / venue *</label></div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <select id="f-days" name="days"><option>1 day</option><option>2 days</option><option selected>3 days</option><option>4+ days</option></select>
+                <label for="f-days" class="label--fixed">Number of days</label>
+              </div>
+              <div class="field">
+                <select id="f-guests" name="guests"><option>Under 100</option><option selected>100–300</option><option>300–600</option><option>600+</option></select>
+                <label for="f-guests" class="label--fixed">Guests</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__step" data-step="3">
+            <p class="field__title">Services you're interested in</p>
+            <div class="chips">
+              <label><input type="checkbox" name="services" value="Photography" checked /><span>Photography</span></label>
+              <label><input type="checkbox" name="services" value="Films" /><span>Films</span></label>
+              <label><input type="checkbox" name="services" value="Pre-wedding" /><span>Pre-wedding</span></label>
+              <label><input type="checkbox" name="services" value="Album" /><span>Heirloom album</span></label>
+              <label><input type="checkbox" name="services" value="Drone" /><span>Drone</span></label>
+            </div>
+            <div class="field">
+              <select id="f-budget" name="budget"><option>Under ₹2L</option><option selected>₹2L – ₹4L</option><option>₹4L – ₹7L</option><option>₹7L+</option></select>
+              <label for="f-budget" class="label--fixed">Investment range</label>
+            </div>
+            <div class="field"><textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea><label for="f-msg">Tell us your story — how you met, the vibe, anything</label></div>
+            <input type="text" name="_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </fieldset>
+
+          <p class="form__error" id="formError" role="alert"></p>
+
+          <div class="form__nav">
+            <button type="button" class="btn btn--ghost-dark" id="prevStep" hidden>Back</button>
+            <button type="button" class="btn btn--gold" id="nextStep">Continue</button>
+            <button type="submit" class="btn btn--gold" id="submitBtn" hidden>Send enquiry</button>
+          </div>
+
+          <div class="form__done" id="formDone" hidden>
+            <span class="form__tick">✓</span>
+            <h3>Thank you, <em id="doneName">lovely people</em>.</h3>
+            <p>Your enquiry is with us. Expect a reply within 24 hours — or say hi on WhatsApp for a faster answer.</p>
+            <a href="#" class="btn btn--gold js-whatsapp">Chat on WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand"><span class="mono" role="img" aria-label="Monogram"></span><span class="footer__name">PhotoWale Bhaiya</span><span class="footer__tag">Bespoke Wedding Stories</span></div>
+    <div class="footer__cols">
+      <div><h4>Explore</h4><a href="#stories">Stories</a><a href="#portfolio">Portfolio</a><a href="#experience">Experience</a></div>
+      <div><h4>Social</h4><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">Pinterest</a><a href="#" target="_blank" rel="noopener">YouTube</a></div>
+      <div><h4>Say hello</h4><a href="mailto:photowale.bhaiyaaaaa@gmail.com">photowale.bhaiyaaaaa@gmail.com</a><a href="#" class="js-whatsapp">WhatsApp</a></div>
+    </div>
+    <p class="footer__copy">© <span id="year"></span> PhotoWale Bhaiya. All rights reserved.</p>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="#" class="wa-float js-whatsapp" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+  </a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lbClose" aria-label="Close">×</button>
+    <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Previous">‹</button>
+    <figure><img id="lbImg" alt="" /><div class="lightbox__video" id="lbVideo"></div><figcaption id="lbCap"></figcaption></figure>
+    <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/sheet.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
